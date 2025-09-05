@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.container-fluids {
+
+ background: url('user/images/Covid.jpeg') no-repeat center center fixed;
+ height: 100vh;
+ width: fit-content;
+
+}
+/* .login-page-bg {
+    min-height: 100vh;
+    width: 500%;
+    background: url('/images/login-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 480px;
+    backdrop-filter: blur(10px);
+} */

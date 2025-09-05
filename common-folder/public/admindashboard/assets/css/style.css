@@ -1,0 +1,225 @@
+:root {
+  --bs-body-bg: #000;
+  --bs-body-color: #f8f9fa;
+  --bs-primary: #0dcaf0;
+}
+
+body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+/* Sidebar width */
+.left-sidebar {
+  width: 300px;
+  position: fixed;
+  top: 0;
+  left: -300px; /* hidden by default */
+  height: 100%;
+  background: #fff;
+  border-right: 1px solid #ddd;
+  padding-top: 20px;
+  z-index: 1000;
+  transition: left 0.3s ease;
+}
+
+/* Header aligned with sidebar */
+.app-header {
+  margin-left: 300px;
+  background-color: #1a1a1a;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url('../images/Covid.jpeg');
+  background-size: cover;
+  background-position: center;
+  overflow-y: auto;
+  box-shadow: 2px 2px 2px 2px white;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+/* Main content centered properly */
+.page-wrapper .container-fluid {
+  margin-left: 300px;
+  padding: 20px;
+  max-width: calc(100% - 300px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Ensure cards, tables, and rows remain centered inside container */
+.page-wrapper .row {
+  width: 100%;
+  max-width: 1200px; /* prevent extra-wide content */
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 992px) {
+  .app-header {
+    margin-left: 0;
+  }
+  .page-wrapper .container-fluid {
+    margin-left: 0;
+    max-width: 100%;
+    align-items: center;
+  }
+}
+
+/* Toggler button with cyan background */
+.toggler-btn {
+  background-color: #0dcaf0; /* Cyan background */
+  border-radius: 8px; /* Rounded corners */
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Feather icon color (white to contrast cyan background) */
+.toggler-icon {
+  width: 28px;
+  height: 28px;
+  stroke: #fff;
+}
+
+/* Hover effect: slightly brighter cyan */
+.toggler-btn:hover {
+  background-color: #17e3ff;
+}
+
+/* Remove bullets & underline */
+ul,
+li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none !important;
+}
+
+/* Sidebar styles */
+.left-sidebar {
+  background-color: #1a1a1a;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url('../images/Covid.jpeg');
+  background-size: cover;
+  background-position: center;
+  overflow-y: auto;
+}
+
+/* Show sidebar when toggled (mobile) */
+.page-wrapper.show-sidebar .left-sidebar {
+  left: 0;
+}
+
+/* Overlay for mobile */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 900;
+}
+.page-wrapper.show-sidebar .overlay {
+  display: block;
+}
+
+/* Body wrapper */
+.body-wrapper {
+  margin-left: 0;
+  transition: margin-left 0.3s ease;
+  padding: 20px;
+}
+
+/* Desktop view (≥992px) */
+@media (min-width: 992px) {
+  .left-sidebar {
+    left: 0; /* Sidebar always visible on big screen */
+  }
+  .body-wrapper {
+    margin-left: 270px;
+  }
+  /* Hide toggler on desktop */
+  .nav-item.d-block.d-lg-none {
+    display: none !important;
+  }
+  .overlay {
+    display: none !important; /* No overlay needed for large screen */
+  }
+}
+
+/* Sidebar links */
+.sidebar-item .sidebar-link {
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s ease;
+}
+.sidebar-item .sidebar-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--bs-primary);
+}
+.sidebar-item .sidebar-link.active {
+  background-color: var(--bs-primary);
+  color: #000;
+}
+
+.nav-small-cap {
+  color: var(--bs-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  padding-left: 1rem;
+}
+
+/* White toggler button */
+.nav-icon-hover i {
+  color: #fff;
+  font-size: 24px;
+}
+
+/* Cards */
+.card {
+  background-color: #1a1a1a;
+  border-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.metric-card {
+  text-align: center;
+  padding: 20px;
+  transition: transform 0.2s ease;
+}
+.metric-card:hover {
+  transform: translateY(-5px);
+}
+.metric-card .icon-wrapper {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+/* Section title */
+.section-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--bs-primary);
+  margin-bottom: 25px;
+  text-align: center;
+  padding-top: 20px;
+}
+
+.table thead th {
+  color: var(--bs-primary);
+}
+.table tbody tr {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
